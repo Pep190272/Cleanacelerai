@@ -1085,7 +1085,7 @@ def clean_bookmark_name(name: str, url: str) -> str:
     # Remove URL query artifacts
     cleaned = _URL_ARTIFACTS.sub("", cleaned).strip()
 
-    # Remove email addresses (e.g. "Destacados - jose190272@gmail.com - Gmail")
+    # Remove email addresses (e.g. "Destacados - user@example.com - Gmail")
     cleaned = _EMAIL_PATTERN.sub(" ", cleaned).strip()
 
     # Remove common prefixes FIRST (before suffixes)

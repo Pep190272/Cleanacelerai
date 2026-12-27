@@ -31,9 +31,28 @@
 
 ## Overview
 
-Cleanacelerai PRO is a desktop application that helps you keep your Windows system clean and organized. It combines **AI-powered file classification**, **browser bookmark management**, **deep system scanning**, **duplicate detection**, and **junk cleanup** into a single dark-themed dashboard.
+Cleanacelerai PRO is a desktop application that helps you keep your Windows system clean and organized. It combines **rule-based file classification**, **browser bookmark management**, **deep system scanning**, **duplicate detection**, and **junk cleanup** into a single dark-themed dashboard.
 
 Built with **Clean/Hexagonal Architecture** and the **MVP pattern**, the codebase is modular, testable, and ready for feature expansion.
+
+---
+
+## What it does and what it does not
+
+**What it does**
+
+- Scans folders and classifies files by type, risk level and suggested action, using keyword, extension and path rules.
+- Finds exact duplicate files by SHA-256 content hash.
+- Cleans temporary files; deletions go to the Recycle Bin (`send2trash`), not permanent deletion.
+- Reads Chrome, Edge and Brave bookmark files, categorizes them and rebuilds the bookmark bar.
+
+**What it does not do**
+
+- It does not use a machine-learning model or an LLM. Classification is rule-based (keywords, domains, hashes). Despite the "Advisor" name, no AI model is shipped or called.
+- It does not detect near-duplicate or similar files, only identical content.
+- It does not run on macOS or Linux; it targets Windows 10/11.
+- It does not guarantee that a suggestion is right. Review what it proposes before accepting it.
+- Face recognition, TF-IDF classification, drag-and-drop and cleanup reports are on the roadmap and are not implemented.
 
 ---
 
@@ -41,7 +60,7 @@ Built with **Clean/Hexagonal Architecture** and the **MVP pattern**, the codebas
 
 ### Intelligent Chaos Advisor
 
-The AI Advisor has three specialized tabs:
+The Chaos Advisor has three specialized tabs:
 
 | Tab | Description |
 |-----|-------------|
@@ -186,7 +205,7 @@ Deep categorization cache is stored in `%USERPROFILE%\.cleanacelerai\deep_cache.
 
 ## Roadmap
 
-- [x] AI Chaos Advisor with tabbed interface
+- [x] Chaos Advisor with tabbed interface
 - [x] PDF document classifier (keyword heuristics)
 - [x] Deep system cleaner with knowledge base
 - [x] Bookmark manager with 4-tier categorization
@@ -230,7 +249,7 @@ Deep categorization cache is stored in `%USERPROFILE%\.cleanacelerai\deep_cache.
 
 ### Asesor de Caos Inteligente
 
-El Asesor de IA tiene tres pestanas especializadas:
+El Asesor tiene tres pestanas especializadas:
 
 | Pestana | Descripcion |
 |---------|-------------|
@@ -266,7 +285,7 @@ python -m cleanacelerai.run
 
 ### Assessor de Caos Intel-ligent
 
-L'Assessor d'IA te tres pestanyes especialitzades:
+L'Assessor te tres pestanyes especialitzades:
 
 | Pestanya | Descripcio |
 |----------|------------|
