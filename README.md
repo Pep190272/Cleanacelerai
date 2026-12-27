@@ -1,5 +1,7 @@
 <div align="center">
 
+<a href="README.md"><img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/gb.svg" width="24" alt="English"> <b>English</b></a> &nbsp;|&nbsp; <a href="README.es.md"><img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/es.svg" width="24" alt="Español"> Español</a> &nbsp;|&nbsp; <a href="README.ca.md"><img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/es-ct.svg" width="24" alt="Català"> Català</a>
+
 # Cleanacelerai PRO
 
 ### Windows Desktop Utility for Intelligent File Management & Cleanup
@@ -11,19 +13,13 @@
 
 ---
 
-<a href="#-features">Features</a> &nbsp;&bull;&nbsp;
-<a href="#-quick-start">Quick Start</a> &nbsp;&bull;&nbsp;
-<a href="#-architecture">Architecture</a> &nbsp;&bull;&nbsp;
-<a href="#-development">Development</a> &nbsp;&bull;&nbsp;
-<a href="#-roadmap">Roadmap</a>
+<a href="#features">Features</a> &nbsp;&bull;&nbsp;
+<a href="#quick-start">Quick Start</a> &nbsp;&bull;&nbsp;
+<a href="#architecture">Architecture</a> &nbsp;&bull;&nbsp;
+<a href="#development">Development</a> &nbsp;&bull;&nbsp;
+<a href="#roadmap">Roadmap</a>
 
 ---
-
-**Language / Idioma / Llengua**
-
-[<img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/gb.svg" width="24" alt="English"> English](#overview) &nbsp;&nbsp;
-[<img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/es.svg" width="24" alt="Español"> Español](#-seccion-en-espanol) &nbsp;&nbsp;
-[<img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/es-ct.svg" width="24" alt="Català"> Català](#-seccio-en-catala)
 
 </div>
 
@@ -31,9 +27,28 @@
 
 ## Overview
 
-Cleanacelerai PRO is a desktop application that helps you keep your Windows system clean and organized. It combines **AI-powered file classification**, **browser bookmark management**, **deep system scanning**, **duplicate detection**, and **junk cleanup** into a single dark-themed dashboard.
+Cleanacelerai PRO is a desktop application that helps you keep your Windows system clean and organized. It combines **rule-based file classification**, **browser bookmark management**, **deep system scanning**, **duplicate detection**, and **junk cleanup** into a single dark-themed dashboard.
 
 Built with **Clean/Hexagonal Architecture** and the **MVP pattern**, the codebase is modular, testable, and ready for feature expansion.
+
+---
+
+## What it does and what it does not
+
+**What it does**
+
+- Scans folders and classifies files by type, risk level and suggested action, using keyword, extension and path rules.
+- Finds exact duplicate files by SHA-256 content hash.
+- Cleans temporary files; deletions go to the Recycle Bin (`send2trash`), not permanent deletion.
+- Reads Chrome, Edge and Brave bookmark files, categorizes them and rebuilds the bookmark bar.
+
+**What it does not do**
+
+- It does not use a machine-learning model or an LLM. Classification is rule-based (keywords, domains, hashes). Despite the "Advisor" name, no AI model is shipped or called.
+- It does not detect near-duplicate or similar files, only identical content.
+- It does not run on macOS or Linux; it targets Windows 10/11.
+- It does not guarantee that a suggestion is right. Review what it proposes before accepting it.
+- Face recognition, TF-IDF classification, drag-and-drop and cleanup reports are on the roadmap and are not implemented.
 
 ---
 
@@ -41,7 +56,7 @@ Built with **Clean/Hexagonal Architecture** and the **MVP pattern**, the codebas
 
 ### Intelligent Chaos Advisor
 
-The AI Advisor has three specialized tabs:
+The Chaos Advisor has three specialized tabs:
 
 | Tab | Description |
 |-----|-------------|
@@ -186,7 +201,7 @@ Deep categorization cache is stored in `%USERPROFILE%\.cleanacelerai\deep_cache.
 
 ## Roadmap
 
-- [x] AI Chaos Advisor with tabbed interface
+- [x] Chaos Advisor with tabbed interface
 - [x] PDF document classifier (keyword heuristics)
 - [x] Deep system cleaner with knowledge base
 - [x] Bookmark manager with 4-tier categorization
@@ -223,75 +238,3 @@ Deep categorization cache is stored in `%USERPROFILE%\.cleanacelerai\deep_cache.
 **Cleanacelerai PRO** &mdash; Keep your system clean and organized.
 
 </div>
-
----
-
-## <img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/es.svg" width="24" alt="ES"> Seccion en Espanol
-
-### Asesor de Caos Inteligente
-
-El Asesor de IA tiene tres pestanas especializadas:
-
-| Pestana | Descripcion |
-|---------|-------------|
-| **Orden General** | Analiza cualquier carpeta y clasifica archivos por tipo, nivel de riesgo y accion sugerida |
-| **Documentos PDF** | Extrae texto de PDFs con PyMuPDF y los clasifica en 10 categorias: facturas, libros, tutoriales, contratos, informes, y mas |
-| **Limpieza Profunda** | Escanea dotfiles y carpetas del sistema con una base de conocimiento de 45+ carpetas conocidas. Muestra nivel de riesgo, descripcion y recomendaciones claras |
-
-### Gestor de Marcadores del Navegador
-
-| Funcion | Descripcion |
-|---------|-------------|
-| **Auto-deteccion** | Encuentra Chrome, Edge y Brave con nombres de perfil y emails |
-| **Categorizacion en 4 niveles** | Reglas de dominio, keywords de contenido, analisis de estructura de URL, y busqueda en paginas web |
-| **12 categorias** | Productividad, Desarrollo, IA, Herramientas, Entretenimiento, Redes Sociales, y mas |
-| **Limpieza de nombres** | Elimina basura como "- YouTube", "| Medium", prefijos de chatbots. Maximo 40 caracteres |
-| **Deteccion de enlaces muertos** | Marca URLs 404/inaccesibles para limpieza |
-| **Organizacion en carpetas** | Reconstruye la barra de marcadores con carpetas por categoria directamente en el archivo del navegador |
-
-### Inicio Rapido
-
-```bash
-git clone https://github.com/Pep190272/Cleanacelerai.git
-cd Cleanacelerai
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python -m cleanacelerai.run
-```
-
----
-
-## <img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/es-ct.svg" width="24" alt="CA"> Seccio en Catala
-
-### Assessor de Caos Intel-ligent
-
-L'Assessor d'IA te tres pestanyes especialitzades:
-
-| Pestanya | Descripcio |
-|----------|------------|
-| **Ordre General** | Analitza qualsevol carpeta i classifica arxius per tipus, nivell de risc i accio suggerida |
-| **Documents PDF** | Extreu text de PDFs amb PyMuPDF i els classifica en 10 categories: factures, llibres, tutorials, contractes, informes, i mes |
-| **Neteja Profunda** | Escaneja dotfiles i carpetes del sistema amb una base de coneixement de 45+ carpetes conegudes. Mostra nivell de risc, descripcio i recomanacions clares |
-
-### Gestor de Marcadors del Navegador
-
-| Funcio | Descripcio |
-|--------|------------|
-| **Auto-deteccio** | Troba Chrome, Edge i Brave amb noms de perfil i emails |
-| **Categoritzacio en 4 nivells** | Regles de domini, keywords de contingut, analisi d'estructura d'URL, i cerca a pagines web |
-| **12 categories** | Productivitat, Desenvolupament, IA, Eines, Entreteniment, Xarxes Socials, i mes |
-| **Neteja de noms** | Elimina brossa com "- YouTube", "| Medium", prefixos de chatbots. Maxim 40 caracters |
-| **Deteccio d'enllacos morts** | Marca URLs 404/inaccessibles per a neteja |
-| **Organitzacio en carpetes** | Reconstrueix la barra de marcadors amb carpetes per categoria directament a l'arxiu del navegador |
-
-### Inici Rapid
-
-```bash
-git clone https://github.com/Pep190272/Cleanacelerai.git
-cd Cleanacelerai
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python -m cleanacelerai.run
-```
